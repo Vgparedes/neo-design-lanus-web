@@ -42,15 +42,11 @@ function Datos() {
         </a>
       </div>
       <div className="border-t border-white/12 pt-6">
-        <p className="etiqueta text-gris">Escribinos</p>
+        {/* Un solo bloque con todos los canales: WhatsApp, mails y redes */}
+        <p className="etiqueta text-gris">{t.canalesTitulo}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {contacto.telefonos.map((tel) => <a key={tel.numero} className={pastilla} href={whatsapp(tel.numero, mensaje)} target="_blank" rel="noreferrer">{tel.etiqueta} <Flecha diagonal className="w-3" /></a>)}
           {contacto.mails.map((m) => <a key={m.direccion} className={pastilla} href={`mailto:${m.direccion}`}>{m.etiqueta}</a>)}
-        </div>
-      </div>
-      <div className="border-t border-white/12 pt-6">
-        <p className="etiqueta text-gris">{t.redesTitulo}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
           {contacto.redes.map((r) => <a key={r.nombre} className={pastilla} href={r.url} target="_blank" rel="noreferrer">{r.nombre}</a>)}
         </div>
       </div>
@@ -58,19 +54,22 @@ function Datos() {
   );
 }
 
-/** Página de contacto: encabezado y datos a la izquierda (quedan fijos al bajar en compu) y,
+/** Página de contacto (arranca más cerca del header que las otras páginas: acá importa llegar
+ *  rápido al formulario): encabezado y datos a la izquierda (quedan fijos al bajar en compu) y,
  *  a la derecha, el formulario paso a paso que arma el mensaje de WhatsApp con ambiente,
  *  medidas aproximadas, datos y mensaje. */
 export function ContactoPagina() {
   return (
-    <section className="oscuro min-h-svh overflow-hidden bg-(image:--resplandor) pt-[calc(var(--nav)+var(--arranque))] pb-[clamp(72px,9vw,140px)]" aria-labelledby="panel-titulo">
+    <section className="oscuro min-h-svh overflow-clip bg-(image:--resplandor) pt-[calc(var(--nav)+clamp(24px,5vh,56px))] pb-[clamp(72px,9vw,140px)]" aria-labelledby="panel-titulo">
       <Ruido id="ruido-contacto-pagina" />
       <div className="ancho grid items-start gap-[clamp(40px,5vw,88px)] compu:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="grid gap-[clamp(32px,4vw,56px)] compu:sticky compu:top-[calc(var(--nav)+24px)]">
-          <Encabezado />
-          <Datos />
+        {/* En compu: encabezado y datos a la izquierda (fijos al bajar). En celu esta columna se
+            "desarma" (contents) para que el orden sea encabezado → formulario → datos y mapa. */}
+        <div className="grid gap-[clamp(32px,4vw,56px)] max-compu:contents compu:sticky compu:top-[calc(var(--nav)+24px)]">
+          <div className="max-compu:order-1"><Encabezado /></div>
+          <div className="max-compu:order-3"><Datos /></div>
         </div>
-        <div className="rounded-[14px] border border-borde bg-carbon p-[clamp(22px,3vw,40px)]">
+        <div className="rounded-[14px] border border-borde bg-carbon p-[clamp(22px,3vw,40px)] max-compu:order-2">
           <Formulario pasos />
         </div>
       </div>

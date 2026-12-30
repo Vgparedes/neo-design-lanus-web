@@ -235,9 +235,7 @@ export const contactoPagina = {
   bajada: "Escribinos con tu consulta y te contestamos a la brevedad. También podés acercarte al taller.",
   dondeTitulo: "Dónde estamos",
   verMapa: "Ver en el mapa",
-  telefonosTitulo: "WhatsApp",
-  mailTitulo: "Mail",
-  redesTitulo: "Redes",
+  canalesTitulo: "Contactanos",
 };
 
 export const galeriaTextos = {
