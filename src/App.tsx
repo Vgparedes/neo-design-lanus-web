@@ -1,6 +1,7 @@
 import type { Ruta } from "./contenido";
 import { Header } from "./components/Header";
 import { Pie } from "./components/Pie";
+import { WhatsappFlotante } from "./components/WhatsappFlotante";
 import { useAparecer } from "./hooks/useAparecer";
 import { Inicio } from "./paginas/Inicio";
 import { Comercios, Decoracion, Hogar, PaginaContacto, Proyectos } from "./paginas/Paginas";
@@ -30,6 +31,7 @@ export default function App({ ruta }: { ruta: Ruta }) {
         <Pagina ruta={ruta} />
       </main>
       <Pie ruta={ruta} />
+      {ruta !== "contacto" && <WhatsappFlotante />}
     </>
   );
 }

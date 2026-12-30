@@ -92,7 +92,7 @@ const iconos = {
   facebook: <path d="M13.5 20v-6.5h2.3l.4-2.7h-2.7V9.1c0-.8.3-1.3 1.4-1.3h1.4V5.4c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2h-2.3v2.7h2.3V20" />,
   mapa: <><path d="M12 20s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10Z" /><circle cx="12" cy="10" r="2.2" /></>,
 };
-function Icono({ nombre, className = "w-5" }: { nombre: keyof typeof iconos; className?: string }) {
+export function Icono({ nombre, className = "w-5" }: { nombre: keyof typeof iconos; className?: string }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" aria-hidden="true" className={className}>{iconos[nombre]}</svg>;
 }
 
