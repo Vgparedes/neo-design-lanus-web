@@ -78,7 +78,8 @@
     scroll-padding-top: 0;
     font-synthesis: none;
   }
-  @media (max-width: 900px) { :root { --nav: 64px; } }
+  /* En celu y tablet el texto del primer panel arranca más cerca del header: con 15vh quedaba muy abajo */
+  @media (max-width: 900px) { :root { --nav: 64px; --arranque: clamp(24px, 4vh, 40px); } }
 
   body { @apply min-w-[320px] bg-papel font-sans leading-[1.6] text-tinta antialiased; }
   h1, h2, h3 { @apply font-normal text-balance; }

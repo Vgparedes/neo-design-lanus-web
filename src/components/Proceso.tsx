@@ -33,26 +33,27 @@ const dibujosModulo = {
  *  Se usa en el inicio (Del plano a tu casa) y en Proyectos (Cómo acompañamos). */
 export function Proceso({ id, etiqueta, titulo, lista, dibujos }: Props) {
   return (
-    <section className="oscuro sec-pad overflow-hidden" id={id} aria-labelledby={`${id}-titulo`}>
+    <section className="oscuro sec-pad overflow-hidden max-compu:py-20" id={id} aria-labelledby={`${id}-titulo`}>
       <Ruido id={`ruido-${id}`} />
       <div className="ancho">
         <Encabezado id={id} etiqueta={etiqueta} titulo={titulo} oscuro />
-        <ol className="relative grid gap-10 compu:grid-cols-4 compu:gap-[clamp(20px,2.4vw,40px)]" data-reveal>
+        <ol className="relative grid gap-9 compu:grid-cols-4 compu:gap-[clamp(20px,2.4vw,40px)]" data-reveal>
           {/* La línea que une los pasos: horizontal en compu, vertical en celu */}
           <span aria-hidden="true" className="absolute top-[7px] right-0 left-0 h-px bg-white/22 max-compu:top-0 max-compu:bottom-0 max-compu:left-[7px] max-compu:h-auto max-compu:w-px" />
+          {/* En celu cada paso es una fila: el dibujo chico a la izquierda y el texto al lado, así los 4 entran en una pantalla */}
           {lista.map((s, i) => (
-            <li key={s.nombre} className="relative max-compu:pl-10">
+            <li key={s.nombre} className="relative max-compu:grid max-compu:grid-flow-dense max-compu:grid-cols-[60px_1fr] max-compu:gap-x-5 max-compu:pl-9">
               <span aria-hidden="true" className="absolute top-0 left-0 grid size-[15px] place-items-center rounded-full border border-acento-claro bg-negro">
                 <span className="size-[5px] rounded-full bg-acento-claro" />
               </span>
-              <p className="pt-8 font-mono text-[11px] tracking-[.12em] text-acento-claro max-compu:pt-0">{num(i)}</p>
+              <p className="pt-8 font-mono text-[11px] tracking-[.12em] text-acento-claro max-compu:col-start-2 max-compu:pt-0">{num(i)}</p>
               {dibujos?.[i] && (
-                <svg viewBox="0 0 124 132" fill="none" aria-hidden="true" className="mt-6 h-[clamp(84px,8vw,120px)] w-auto stroke-white/60 stroke-[1.2] [&_*]:[vector-effect:non-scaling-stroke]">
+                <svg viewBox="0 0 124 132" fill="none" aria-hidden="true" className="mt-6 h-[clamp(84px,8vw,120px)] w-auto stroke-white/60 max-compu:col-start-1 max-compu:row-span-3 max-compu:row-start-1 max-compu:mt-0 max-compu:h-[60px] stroke-[1.2] [&_*]:[vector-effect:non-scaling-stroke]">
                   {dibujosModulo[dibujos[i]]}
                 </svg>
               )}
-              <h3 className="mt-6 text-[clamp(28px,2.6vw,40px)] leading-none tracking-[-.05em]">{s.nombre}</h3>
-              <p className="mt-3 max-w-80 text-chico leading-[1.55] text-white/75">{s.descripcion}</p>
+              <h3 className="mt-6 text-[clamp(28px,2.6vw,40px)] leading-none tracking-[-.05em] max-compu:col-start-2 max-compu:mt-1 max-compu:text-[27px]">{s.nombre}</h3>
+              <p className="mt-3 max-w-80 text-chico leading-[1.55] text-white/75 max-compu:col-start-2 max-compu:mt-2 max-compu:text-[15px]">{s.descripcion}</p>
             </li>
           ))}
         </ol>

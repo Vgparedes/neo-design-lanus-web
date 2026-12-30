@@ -64,7 +64,7 @@ export function Foto({ src, alt, w, h, grande = false, sizes = "(max-width: 900p
       srcSet={grande ? `${archivo(`${src}.webp`)} 800w, ${archivo(`${src}-g.webp`)} 1600w` : undefined}
       sizes={grande ? sizes : undefined}
       alt={alt} width={w} height={h}
-      loading={prioridad ? "eager" : "lazy"} decoding="async"
+      loading={prioridad ? "eager" : "lazy"} decoding="async" fetchPriority={prioridad ? "high" : undefined}
       className={className}
     />
   );

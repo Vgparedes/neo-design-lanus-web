@@ -13,14 +13,14 @@ export function Hero() {
       className="oscuro flex min-h-svh flex-col overflow-hidden bg-(image:--hero-fondo) pt-[calc(var(--nav)+var(--arranque))] pb-[clamp(32px,6vh,72px)]"
     >
       <Ruido id="ruido-hero" />
-      <div className="ancho grid flex-1 items-start gap-[clamp(36px,5vw,88px)] compu:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
+      <div className="ancho grid flex-1 items-start gap-[clamp(24px,5vw,88px)] compu:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
         <div>
           <p className="etiqueta text-gris">{hero.etiqueta}</p>
           <h1 id="hero-titulo" className="mt-[clamp(18px,2.4vw,30px)] text-[clamp(3rem,7.4vw,7.4rem)] leading-[.94] font-medium tracking-[-.065em]">
             <TituloAcento lineas={hero.titulo} acento={hero.acento} />
           </h1>
           <p className="mt-[clamp(24px,3vw,36px)] max-w-128 text-[clamp(16px,1.3vw,19px)] leading-[1.55] text-white/84">{hero.bajada}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 max-compu:mt-6 max-compu:gap-y-1">
             <a className="boton" href={enlace("hogar")}>
               {hero.accion.texto}
               <Flecha />
@@ -38,7 +38,8 @@ export function Hero() {
 
         <figure>
           <div className="relative">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] bg-carbon">
+          {/* En celu la foto es un poco más apaisada, así el epígrafe entra en la primera pantalla */}
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[6px] bg-carbon max-compu:aspect-[16/10]">
             <img
               src={`${base}-1080.webp`}
               srcSet={`${base}-640.webp 640w, ${base}-1080.webp 1080w, ${base}-1280.webp 1280w`}
@@ -58,7 +59,7 @@ export function Hero() {
             ))}
           </span>
           </div>
-          <figcaption className="mt-5 flex gap-3 font-mono text-[11px] leading-[1.5] tracking-[.08em] text-gris uppercase">
+          <figcaption className="mt-5 flex gap-3 max-compu:mt-3.5 font-mono text-[11px] leading-[1.5] tracking-[.08em] text-gris uppercase">
             <span aria-hidden="true" className="text-acento-claro">●</span>
             {hero.fotoEpigrafe}
           </figcaption>

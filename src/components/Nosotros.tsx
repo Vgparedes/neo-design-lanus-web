@@ -48,7 +48,8 @@ export function Nosotros() {
           <FotoLocal />
         </div>
         <div className="mt-[clamp(56px,7vw,104px)] grid items-start gap-[clamp(40px,6vw,104px)] compu:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-          <div className="grid grid-cols-2 gap-2.5" data-reveal>
+          {/* En celu estas dos fotos no van: alargaban mucho la sección (arriba ya está la del local) */}
+          <div className="grid grid-cols-2 gap-2.5 max-compu:hidden" data-reveal>
             {nosotros.fotos.map((f) => (
               <figure key={f.src}>
                 <Foto src={f.src} alt={f.alt} grande sizes="(max-width: 900px) 50vw, 20vw" className="aspect-[4/5] w-full rounded-[6px] object-cover" />
@@ -79,13 +80,13 @@ function Cajonera() {
       <div className="h-3 rounded-t-[3px] bg-tinta" aria-hidden="true" />
       <ol className="border-x-[6px] border-tinta bg-blanco">
         {nosotros.principios.map((p, i) => (
-          <li key={p.titulo} className="group relative grid grid-cols-[auto_1fr] gap-x-5 border-b-[6px] border-tinta px-[clamp(20px,3vw,40px)] pt-9 pb-7">
+          <li key={p.titulo} className="group relative grid grid-cols-[auto_1fr] gap-x-5 border-b-[6px] border-tinta px-[clamp(20px,3vw,40px)] pt-9 pb-7 max-compu:gap-x-4 max-compu:pt-7 max-compu:pb-4">
             {/* Tirador */}
-            <span aria-hidden="true" className="absolute top-3.5 left-1/2 h-[5px] w-16 -translate-x-1/2 rounded-full bg-tinta/80" />
+            <span aria-hidden="true" className="absolute top-3.5 left-1/2 h-[5px] w-16 max-compu:top-2.5 max-compu:w-12 -translate-x-1/2 rounded-full bg-tinta/80" />
             <span className="pt-1 font-mono text-[11px] tracking-[.12em] text-acento">{num(i)}</span>
             <div>
-              <h3 className="text-sub">{p.titulo}</h3>
-              <p className="mt-2 text-chico leading-[1.55] text-gris-oscuro">{p.detalle}</p>
+              <h3 className="text-sub max-compu:text-[18px]">{p.titulo}</h3>
+              <p className="mt-2 text-chico leading-[1.55] text-gris-oscuro max-compu:mt-1 max-compu:text-[14px]">{p.detalle}</p>
             </div>
           </li>
         ))}
