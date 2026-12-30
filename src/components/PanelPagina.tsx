@@ -21,17 +21,33 @@ export function PanelPagina({ id, cantidad, textoCantidad }: { id: keyof typeof 
           </a>
         </div>
 
-        {/* Collage: una foto alta y dos chicas apiladas */}
-        <div className="grid h-[clamp(300px,52vh,560px)] grid-cols-[1.3fr_1fr] grid-rows-2 gap-2.5 max-compu:h-[min(78vw,440px)]" aria-hidden="true">
-          {p.fotos.map((src, i) => (
-            <Foto
-              key={src} src={src} alt="" grande prioridad={i === 0}
-              sizes="(max-width: 900px) 60vw, 28vw"
-              className={`size-full rounded-[6px] object-cover ${i === 0 ? "row-span-2" : ""}`}
-            />
-          ))}
-        </div>
+        <Collage fotos={p.fotos} etiqueta={p.etiqueta} />
       </div>
     </section>
+  );
+}
+
+const esquinas = ["top-0 left-0 border-t border-l", "top-0 right-0 border-t border-r", "bottom-0 left-0 border-b border-l", "right-0 bottom-0 border-r border-b"];
+
+/** Collage de tres fotos (una alta y dos chicas apiladas) con esquinas tipo visor alrededor,
+ *  un número en cada foto y el epígrafe abajo: el mismo recuadro que la foto de la portada. */
+function Collage({ fotos, etiqueta }: { fotos: string[]; etiqueta: string }) {
+  return (
+    <figure aria-hidden="true">
+      <div className="relative">
+        <div className="grid h-[clamp(300px,52vh,560px)] grid-cols-[1.3fr_1fr] grid-rows-2 gap-2.5 max-compu:h-[min(78vw,440px)]">
+          {fotos.map((src, i) => (
+            <div key={src} className={`relative min-h-0 ${i === 0 ? "row-span-2" : ""}`}>
+              <Foto src={src} alt="" grande prioridad={i === 0} sizes="(max-width: 900px) 60vw, 28vw" className="size-full rounded-[6px] object-cover" />
+              <span className="absolute bottom-2.5 left-2.5 rounded-[3px] bg-negro/75 px-2 py-1 font-mono text-[10.5px] tracking-[.12em] text-white">{String(i + 1).padStart(2, "0")}</span>
+            </div>
+          ))}
+        </div>
+        <span className="pointer-events-none absolute -inset-2.5">
+          {esquinas.map((p) => <span key={p} className={`absolute size-4 border-acento-claro ${p}`} />)}
+        </span>
+      </div>
+      <figcaption className="mt-5 font-mono text-[11px] tracking-[.12em] text-gris uppercase"><span className="text-acento-claro">● </span>{etiqueta} · trabajos reales</figcaption>
+    </figure>
   );
 }

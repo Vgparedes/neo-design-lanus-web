@@ -7,11 +7,19 @@ const mensaje = "Hola! Quería hacer una consulta.";
 const pastilla = "inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 px-4 text-sm text-white/90 hover:border-white hover:text-white";
 
 
-/** Fondo del pie, detrás del vidrio esmerilado: manchas suaves de bordó, rosa viejo y lila
- *  sobre el bordó noche (solo colores de la marca; el vidrio necesita color atrás para lucirse). */
+/** Fondo del pie, detrás del vidrio esmerilado: manchas suaves de bordó, rosa viejo y lila sobre
+ *  el bordó noche (solo colores de la marca; el vidrio necesita color atrás para lucirse).
+ *  El resplandor arranca ANTES del pie, en el aire de abajo de la sección anterior (el mismo alto
+ *  que ese aire, así no pisa el plano de "Contanos tu idea"): sube más por los costados que por
+ *  el centro y aparece de a poco (una máscara lo hace transparente arriba), sin corte entre las dos. */
 function Fondo() {
   return (
-    <span aria-hidden="true" className="absolute inset-0 -z-10 bg-negro bg-[radial-gradient(40%_60%_at_15%_20%,rgb(97_3_38/.9),transparent),radial-gradient(35%_55%_at_80%_30%,rgb(242_184_198/.45),transparent),radial-gradient(45%_60%_at_55%_95%,rgb(185_170_174/.55),transparent)]" />
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 bottom-0 -top-[clamp(88px,10vw,160px)] -z-10
+        [mask-image:linear-gradient(to_bottom,transparent,#000_50%)]
+        bg-[radial-gradient(30%_60%_at_4%_42%,rgb(97_3_38/.5),transparent),radial-gradient(46%_58%_at_96%_34%,rgb(242_184_198/.13),transparent),radial-gradient(40%_50%_at_25%_80%,rgb(97_3_38/.3),transparent),radial-gradient(45%_45%_at_58%_100%,rgb(185_170_174/.2),transparent)]"
+    />
   );
 }
 
@@ -24,10 +32,11 @@ const link = "inline-flex min-h-11 items-center gap-2 text-sm text-white/85 hove
  *  Sin teléfonos ni mails escritos: van como botones con texto. */
 export function Pie({ ruta }: { ruta: Ruta }) {
   return (
-    <footer className="relative isolate overflow-hidden text-white">
+    <footer className="relative isolate bg-negro text-white">
       <Fondo />
-      <div className="ancho py-[clamp(56px,7vw,112px)]">
-        <div className="rounded-[14px] border border-white/15 bg-negro/70 px-[clamp(22px,3vw,40px)] pt-2 pb-2 shadow-[0_20px_60px_-20px_rgb(26_11_16/.6)] backdrop-blur-md">
+      {/* Poco aire abajo (casi apoyado en el final de la página) para que el panel no quede flotando */}
+      <div className="ancho pt-[clamp(52px,6vw,96px)] pb-[clamp(16px,2vw,28px)]">
+        <div className="rounded-[14px] border border-white/15 bg-negro/70 px-[clamp(22px,3vw,40px)] pt-2 pb-[clamp(14px,1.6vw,24px)] backdrop-blur-md compu:-mx-[clamp(0px,1.5vw,28px)]">
           <nav aria-label={pie.secciones} className="flex flex-wrap gap-x-[clamp(20px,3vw,44px)] border-b border-white/15 py-3">
             {nav.map((n) => <a key={n.href} href={ir(ruta, n.href)} className="inline-flex min-h-11 items-center text-[clamp(16px,1.4vw,19px)] text-white/90 hover:text-white">{n.texto}</a>)}
             <a href={enlace("contacto")} className="inline-flex min-h-11 items-center text-[clamp(16px,1.4vw,19px)] text-white/90 hover:text-white">Contacto</a>

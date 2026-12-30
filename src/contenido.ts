@@ -123,7 +123,7 @@ export const proceso = {
   titulo: "Del plano a tu casa",
   lista: [
     { nombre: "Diseño", descripcion: "Te asesoramos y sugerimos soluciones para aprovechar cada centímetro." },
-    { nombre: "Producción", descripcion: "Fabricamos en nuestro taller de Lanús con melaminas Egger y herrajes Häfele." },
+    { nombre: "Producción", descripcion: "Fabricamos cada pieza en nuestro taller de Lanús." },
     { nombre: "Instalación", descripcion: "Nuestro equipo arma e instala cada mueble y lo deja listo para usar." },
     { nombre: "Envíos", descripcion: "Hacemos envíos a todo el país." },
   ],
@@ -132,8 +132,6 @@ export const proceso = {
 export const nosotros = {
   etiqueta: "Nosotros",
   titulo: "Taller propio en Lanús Este",
-  imagen: "img/nosotros/01",
-  imagenAlt: "Dos personas del equipo armando un placard en una obra",
   intro: "Nuestro sello distintivo es la perfección en los detalles y la garantía en cada trabajo.",
   acento: "la perfección en los detalles",
   apoyo:
@@ -143,15 +141,17 @@ export const nosotros = {
     { titulo: "Materiales de primera", detalle: "Melaminas Egger y herrajes Häfele, nacionales e importados." },
     { titulo: "Garantía", detalle: "Respondemos por cada trabajo realizado." },
   ],
-  /** Fotos chicas del taller debajo del texto */
+  /** La foto del local (la fachada con el cartel NDL) */
+  local: { src: "img/nosotros/02", alt: "Frente del local de Neo Design, con el cartel NDL", epigrafe: "El local · Gral. Ferré 2101, Lanús Este" },
+  /** Fotos del taller y de obra, con su epígrafe */
   fotos: [
-    { src: "img/nosotros/02", alt: "Frente del taller de Neo Design en Lanús Este" },
-    { src: "img/nosotros/03", alt: "Pintando una pieza en el taller" },
+    { src: "img/nosotros/01", alt: "Dos personas del equipo armando un placard en una obra", epigrafe: "En obra" },
+    { src: "img/nosotros/03", alt: "Pintando una pieza en el taller", epigrafe: "En el taller" },
   ],
 };
 
 export const contactoSeccion = {
-  etiqueta: "Presupuesto sin cargo",
+  etiqueta: "Pedí tu presupuesto",
   titulo: "Contanos tu idea",
   acento: "idea",
   intro: "Mandanos las medidas, una foto del lugar o una idea, y te respondemos a la brevedad.",
@@ -164,6 +164,9 @@ export const contactoSeccion = {
   enviar: "Enviar por WhatsApp",
   cancelar: "Cancelar",
   error: "Completá tu nombre y el mensaje para armarlo.",
+  /** Formulario paso a paso (página Contacto) */
+  pasos: ["¿Para qué ambiente es?", "Medidas aproximadas", "Tus datos", "Contanos más"],
+  medidas: { ancho: "Ancho (m)", alto: "Alto (m)", profundidad: "Profundidad (m)", ayuda: "Si no las sabés, dejalo vacío: las tomamos nosotros." },
 };
 
 /* ============================== PÁGINAS ============================== */

@@ -4,22 +4,32 @@ import { Flecha, Ruido, TituloAcento, whatsapp } from "./Detalles";
 import { Plano } from "./Plano";
 
 /** Campo del formulario: etiqueta arriba, "(opcional)" en gris y caja oscura. */
-function Campo({ nombre, texto, opcional = false, tipo = "text", auto, area = false }: { nombre: string; texto: string; opcional?: boolean; tipo?: string; auto?: string; area?: boolean }) {
+function Campo({ nombre, texto, opcional = false, tipo = "text", auto, area = false, sinMarca = false }: { nombre: string; texto: string; opcional?: boolean; tipo?: string; auto?: string; area?: boolean; sinMarca?: boolean }) {
   // 16 px de letra en la caja evita el zoom automático en iPhone
   const caja = "min-h-[50px] w-full rounded-[10px] border border-borde bg-carbon-claro px-[15px] py-[13px] text-base focus:border-acento-claro focus:shadow-[0_0_0_3px_rgb(242_184_198/.22)] focus:outline-none";
   return (
     <label className="grid gap-2 text-sm">
       <span>
-        {texto} {opcional && <span className="text-gris">({t.campos.opcional})</span>}
+        {texto} {opcional && !sinMarca && <span className="text-gris">({t.campos.opcional})</span>}
       </span>
-      {area ? <textarea name={nombre} rows={4} required={!opcional} className={`${caja} resize-y`} /> : <input name={nombre} type={tipo} autoComplete={auto} required={!opcional} className={caja} />}
+      {area ? <textarea name={nombre} rows={4} required={!opcional} className={`${caja} resize-y`} /> : <input name={nombre} type={tipo} autoComplete={auto} inputMode={sinMarca ? "decimal" : undefined} required={!opcional} className={caja} />}
     </label>
   );
 }
 
 /** Formulario que arma el mensaje y abre WhatsApp. Lo usan el modal y la página Contacto.
  *  "encabezado" va arriba (título y botón de cerrar en el modal) y "cancelar" suma ese botón. */
-export function Formulario({ encabezado, alEnviar, cancelar }: { encabezado?: ReactNode; alEnviar?: () => void; cancelar?: () => void }) {
+/** Título numerado de cada paso del formulario guiado */
+function Paso({ n, titulo }: { n: number; titulo: string }) {
+  return (
+    <p className="flex items-baseline gap-3 border-t border-borde pt-5 text-[17px] tracking-[-.02em]">
+      <span className="font-mono text-[11px] tracking-[.12em] text-acento-claro">{String(n).padStart(2, "0")}</span>
+      {titulo}
+    </p>
+  );
+}
+
+export function Formulario({ encabezado, alEnviar, cancelar, pasos = false }: { encabezado?: ReactNode; alEnviar?: () => void; cancelar?: () => void; pasos?: boolean }) {
   const [tema, setTema] = useState(contacto.temas[0]);
   const [error, setError] = useState("");
 
@@ -32,7 +42,8 @@ export function Formulario({ encabezado, alEnviar, cancelar }: { encabezado?: Re
       return;
     }
     setError("");
-    const texto = `Hola! Quiero pedir presupuesto.\nAmbiente: ${tema}\n\n${v("mensaje")}\n\nDe: ${v("nombre")}${v("zona") ? ` (${v("zona")})` : ""}${v("mail") ? `\nMail: ${v("mail")}` : ""}`;
+    const medidas = [["ancho", "ancho"], ["alto", "alto"], ["profundidad", "profundidad"]].filter(([k]) => v(k)).map(([k, n]) => `${n} ${v(k)} m`).join(" · ");
+    const texto = `Hola! Quiero pedir presupuesto.\nAmbiente: ${tema}${medidas ? `\nMedidas aproximadas: ${medidas}` : ""}\n\n${v("mensaje")}\n\nDe: ${v("nombre")}${v("zona") ? ` (${v("zona")})` : ""}${v("mail") ? `\nMail: ${v("mail")}` : ""}`;
     window.open(whatsapp(contacto.whatsapp, texto), "_blank", "noopener");
     e.currentTarget.reset();
     alEnviar?.();
@@ -41,8 +52,9 @@ export function Formulario({ encabezado, alEnviar, cancelar }: { encabezado?: Re
   return (
     <form className="grid gap-5" onSubmit={enviar} noValidate>
       {encabezado}
+      {pasos && <Paso n={1} titulo={t.pasos[0]} />}
       <fieldset>
-        <legend className="mb-3 text-sm text-gris">{t.temaPregunta}</legend>
+        <legend className={pasos ? "sr-only" : "mb-3 text-sm text-gris"}>{t.temaPregunta}</legend>
         <div className="flex flex-wrap gap-2">
           {contacto.temas.map((x) => (
             // Elegido: fondo claro + ✓, no solo color
@@ -56,11 +68,24 @@ export function Formulario({ encabezado, alEnviar, cancelar }: { encabezado?: Re
         </div>
       </fieldset>
 
+      {pasos && (
+        <>
+          <Paso n={2} titulo={t.pasos[1]} />
+          <div className="grid grid-cols-3 gap-3">
+            <Campo nombre="ancho" texto={t.medidas.ancho} tipo="text" opcional sinMarca />
+            <Campo nombre="alto" texto={t.medidas.alto} tipo="text" opcional sinMarca />
+            <Campo nombre="profundidad" texto={t.medidas.profundidad} tipo="text" opcional sinMarca />
+          </div>
+          <p className="-mt-2 text-[13px] text-gris">{t.medidas.ayuda}</p>
+          <Paso n={3} titulo={t.pasos[2]} />
+        </>
+      )}
       <div className="grid gap-5 sm:grid-cols-2">
         <Campo nombre="nombre" texto={t.campos.nombre} auto="name" />
         <Campo nombre="zona" texto={t.campos.zona} auto="address-level2" opcional />
       </div>
       <Campo nombre="mail" texto={t.campos.mail} tipo="email" auto="email" opcional />
+      {pasos && <Paso n={4} titulo={t.pasos[3]} />}
       <Campo nombre="mensaje" texto={t.campos.mensaje} area />
       {error && <p className="rounded-[10px] border border-error px-3.5 py-3 text-sm text-error-claro before:content-['⚠_']" role="alert">{error}</p>}
 
